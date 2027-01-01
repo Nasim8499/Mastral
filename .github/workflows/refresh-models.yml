@@ -1,0 +1,51 @@
+name: refresh-models
+
+on:
+  schedule:
+    - cron: "17 4 * * *"      # daily, 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-models
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify every repo against the Hugging Face API
+        run: |
+          python scripts/check_models.py --out docs/MODEL-STATUS.md | tee /tmp/check.log
+        continue-on-error: true
+
+      - name: Publish summary
+        if: always()
+        run: |
+          {
+            echo "## Model catalog check"
+            echo '```'
+            cat /tmp/check.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit docs/MODEL-STATUS.md if it changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/MODEL-STATUS.md
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "chore: refresh model status [skip ci]"
+            git push
+          fi

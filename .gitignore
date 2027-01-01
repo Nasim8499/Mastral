@@ -1,0 +1,30 @@
+# models — never commit weights
+*.gguf
+*.gguf.*
+*.safetensors
+*.bin
+ollama-models/
+models/
+
+# secrets
+.env
+.env.*
+*.key
+service.json
+.persona-v-*/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# node
+node_modules/
+dist/
+.next/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/settings.json

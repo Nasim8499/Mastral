@@ -1,0 +1,103 @@
+{
+  "as_of": "2027-01-02",
+  "hardware_ref": {
+    "local": { "gpu": "RTX 3050 8GB", "ram_gb": 44, "disk_free_gb": 79, "ollama": "0.40.26" }
+  },
+  "tiers": {
+    "A": "Fits a single 8 GB GPU at Q4_K_M. Pull one.",
+    "B": "CPU/GPU hybrid offload. Needs ~30-45 GB RAM. Slow, highest quality.",
+    "C": "Full-weight abliteration, non-GGUF, for vLLM/transformers hosts."
+  },
+  "models": [
+    {
+      "id": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF",
+      "name": "DeepSeek-V4-Pro 4B heretic",
+      "tier": "A",
+      "quant": "Q4_K_M",
+      "size_gb": 2.78,
+      "ollama": "hf.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF:Q4_K_M",
+      "num_ctx_hint": 32768,
+      "notes": "Fastest Tier A pick. Leaves room for context on 8 GB."
+    },
+    {
+      "id": "javiermtinez/NVIDIA-Nemotron-Labs-Dory2.0-4B-abliterated-GGUF",
+      "name": "Nemotron Dory2.0 4B abliterated",
+      "tier": "A",
+      "quant": "Q4_K_M",
+      "size_gb": 2.69,
+      "ollama": "hf.co/javiermtinez/NVIDIA-Nemotron-Labs-Dory2.0-4B-abliterated-GGUF:Q4_K_M",
+      "num_ctx_hint": 32768,
+      "notes": "Smallest footprint."
+    },
+    {
+      "id": "HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive",
+      "name": "Qwen3.5 9B Uncensored (Aggressive)",
+      "tier": "A",
+      "quant": "Q4_K_M",
+      "size_gb": 5.63,
+      "ollama": "hf.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive:Q4_K_M",
+      "num_ctx_hint": 16384,
+      "notes": "Best quality that still fits 8 GB. Default recommendation."
+    },
+    {
+      "id": "llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF",
+      "name": "Gemma-4 E4B ultra-uncensored-heretic",
+      "tier": "A",
+      "quant": "Q4_K_M",
+      "size_gb": 5.34,
+      "ollama": "hf.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF:Q4_K_M",
+      "num_ctx_hint": 16384,
+      "notes": "Alternate family, 9B-class feel."
+    },
+    {
+      "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "name": "Qwen4 35B-A3B Uncensored",
+      "tier": "B",
+      "quant": "AD-Q4_K_M (2 shards)",
+      "size_gb": 38.58,
+      "ollama": "hf.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF:Q4_K_M",
+      "num_ctx_hint": 32768,
+      "notes": "MoE, 3B active. Best speed/quality on hybrid offload."
+    },
+    {
+      "id": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "name": "Qwen4 35B-A3B abliterated (SC117)",
+      "tier": "B",
+      "quant": "UD-Q4_K_M (2 shards)",
+      "size_gb": 35.18,
+      "ollama": "hf.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF:UD-Q4_K_M",
+      "num_ctx_hint": 32768,
+      "notes": "Same MoE family, different bake."
+    },
+    {
+      "id": "0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+      "name": "Qwen3.8 27B Heretic abliterated",
+      "tier": "B",
+      "quant": "Q4_K_M",
+      "size_gb": 16.55,
+      "ollama": "hf.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF:Q4_K_M",
+      "num_ctx_hint": 16384,
+      "notes": "Dense 27B. ~2-4 tok/s on an 8 GB card with offload."
+    },
+    {
+      "id": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "name": "Muse-Glimmer 1.5 30B Uncensored",
+      "tier": "B",
+      "quant": "Q4_K_M",
+      "size_gb": 16.94,
+      "ollama": "hf.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF:Q4_K_M",
+      "num_ctx_hint": 16384,
+      "notes": "Dense 30B, same speed band."
+    },
+    {
+      "id": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+      "name": "DeepSeek-V4.1-Flash 1214 Uncensored (full weights)",
+      "tier": "C",
+      "quant": "bf16/fp8 safetensors",
+      "size_gb": null,
+      "ollama": null,
+      "num_ctx_hint": null,
+      "notes": "Abliterated bake of the DeepSeek V4.1 Flash family. Needs a real GPU host (vLLM/transformers), not a laptop."
+    }
+  ]
+}
