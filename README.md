@@ -3,9 +3,11 @@
 [![refresh-models](https://github.com/Nasim8499/Mastral/actions/workflows/refresh-models.yml/badge.svg)](https://github.com/Nasim8499/Mastral/actions/workflows/refresh-models.yml)
 [![ci](https://github.com/Nasim8499/Mastral/actions/workflows/ci.yml/badge.svg)](https://github.com/Nasim8499/Mastral/actions/workflows/ci.yml)
 
-Run uncensored, open-weight LLMs on your own hardware or on a free cloud tier, and wire them
-into any OpenAI-compatible app. Free of cost: all weights are public on Hugging Face, all
-compute is yours (or a free tier).
+Run open-weight LLMs on your own hardware or a limited free cloud tier, and wire them
+into an OpenAI-compatible app. The software path can be used without a paid API key; hardware,
+electricity, internet, model licences, and hosted-provider quotas still apply.
+
+**Start here if you want the $0 software/API route:** [`docs/FREE-START.md`](docs/FREE-START.md).
 
 **Live status table:** [`docs/MODEL-STATUS.md`](docs/MODEL-STATUS.md) — refreshed daily by
 [`.github/workflows/refresh-models.yml`](.github/workflows/refresh-models.yml).
@@ -19,7 +21,8 @@ pwsh -File scripts\detect-workbench.ps1        # Windows
 ```bash
 bash scripts/detect-workbench.sh               # Linux · macOS · Codespaces · Colab · Kaggle
 ```
-Prints VRAM, RAM, disk, cloud bench, the tier that fits, and the exact pull command.
+Prints VRAM, RAM, disk, cloud bench, the tier that fits, and the exact pull command. Choose
+an install size from this report rather than assuming every computer can run the 9B model.
 
 
 ### Local (Windows, RTX 3050 8 GB and up)
@@ -44,8 +47,9 @@ Upload [`colab/uncensored-free-gpu.ipynb`](colab/uncensored-free-gpu.ipynb) → 
 Change runtime type → T4 GPU** → Run all. Optional Cloudflare quick tunnel cell at the end.
 
 ### Use it from your app
-OpenAI-compatible endpoint at `http://localhost:11434/v1`.
-Snippet + env vars + CORS notes: [`docs/wire-your-app.md`](docs/wire-your-app.md).
+OpenAI-compatible endpoint at `http://127.0.0.1:11434/v1`. Verify it with
+`python scripts/verify-local.py` (add `--chat` to test generation). Do not expose port 11434
+publicly without authentication and network security. Snippet + env vars + CORS notes: [`docs/wire-your-app.md`](docs/wire-your-app.md).
 
 ## Models
 
@@ -75,6 +79,7 @@ numbers: [`docs/bench-recipes.md`](docs/bench-recipes.md).
 ## Repo map
 
 ```
+docs/FREE-START.md                      free-first setup, realistic limits, and troubleshooting
 docs/uncensored-models-agent-guide.md   paste-ready install guide for any agent
 docs/bench-recipes.md                   per-bench recipes + throughput table
 docs/cloud.md                           Codespaces / Colab / Kaggle / HF Spaces, free-tier math
@@ -83,6 +88,7 @@ docs/MODEL-STATUS.md                    live status table (committed daily)
 scripts/models.json                     catalog: source of truth
 scripts/detect-workbench.ps1|.sh        hardware + cloud detection → which tier fits
 scripts/check_models.py                 live check (any OS) → docs/MODEL-STATUS.md
+scripts/verify-local.py                 verify local Ollama + OpenAI-compatible API
 scripts/refresh-models.ps1              live check (Windows, no Python needed)
 scripts/install-local-windows.ps1       one-shot local install (Windows)
 scripts/install-local-linux.sh          one-shot local install (Linux)
