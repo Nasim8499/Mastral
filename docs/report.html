@@ -83,10 +83,10 @@
   <li><b>Catalogue check (live, Hugging Face API):</b> 9 of 9 repos alive, public, ungated. Latest run 2027-01-01 18:24 UTC.</li>
   <li><b>Daily workflow <span class="mono">refresh-models</span>:</b> success; the bot committed <span class="mono">d2a0960</span> rewriting <span class="mono">docs/MODEL-STATUS.md</span>.</li>
   <li><b>Workflow permissions:</b> repo default was read-only for Actions; raised to read/write so the refresh can commit.</li>
-  <li><b>CI <span class="mono">ci.yml</span>:</b> first run failed at the PowerShell parse step (path argument). Step rewritten to pass the path through <span class="mono">PWSH_SCRIPT</span>; re-run on the next push must be green before this report is considered final.</li>
+  <li><b>CI <span class="mono">ci.yml</span>:</b> first run failed at the PowerShell parse step (path argument). Step rewritten to pass the path through <span class="mono">PWSH_SCRIPT</span>; re-run on <span class="mono">f2d21fe</span> — <span class="ok">completed / success</span>.</li>
   <li><b>Local bench detection (this machine):</b> Windows, RTX 3050 8192 MB VRAM, 43.9 GB RAM, 78.6 GB free disk, Ollama 0.40.26. Recommendation: Tier A, Qwen3.5 9B Uncensored Q4_K_M (5.63 GB).</li>
   <li><b>Local endpoint:</b> Ollama is running on 11434 with <span class="mono">dolphin3:8b</span> and <span class="mono">blackgrg26/WORMGPT-12</span> already pulled.</li>
-  <li><b>GitHub Pages:</b> enabled from <span class="mono">main /docs</span>; build pending until the landing page is pushed.</li>
+  <li><b>GitHub Pages:</b> enabled from <span class="mono">main /docs</span>; build for <span class="mono">f2d21fe</span> succeeded; <span class="mono">https://nasim8499.github.io/Mastral/</span> answered <span class="ok">HTTP 200</span>.</li>
 </ul>
 
 <h2>4. Model catalogue (verified)</h2>
@@ -140,7 +140,7 @@
   <tr><td class="mono">8cd1f9f</td><td>chore: pin line endings</td></tr>
   <tr><td class="mono">d2a0960</td><td>chore: refresh model status [skip ci] (bot)</td></tr>
   <tr><td class="mono">de47feb</td><td>feat: workbench detection, serve/systemd helpers, bench recipes, CI validation, MIT license</td></tr>
-  <tr><td class="mono">(next)</td><td>docs: Pages landing page, delivery report, CI PowerShell step fix</td></tr>
+  <tr><td class="mono">f2d21fe</td><td>docs: Pages landing page, delivery report PDF, CI PowerShell step fix (CI green, Pages live)</td></tr>
 </table>
 
 <footer>Mastral — delivery report, 2 January 2027 · github.com/Nasim8499/Mastral · nasim8499.github.io/Mastral · MIT for code and docs; model weights retain their own licenses.</footer>
