@@ -61,7 +61,7 @@ jobs:
           PY
 
       - name: Python byte-compile
-        run: python3 -m py_compile scripts/check_models.py
+        run: python3 -m py_compile scripts/check_models.py scripts/verify-local.py
 
       - name: Bash syntax
         run: for f in scripts/*.sh .devcontainer/*.sh; do bash -n "$f" && echo "ok $f"; done
