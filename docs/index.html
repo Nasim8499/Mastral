@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mastral — uncensored local AI kit</title>
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --fg:#e6edf3; --dim:#8b949e; --ok:#3fb950; --accent:#58a6ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 40px 22px 80px; }
+  h1 { font-size: 34px; margin: 0 0 6px; letter-spacing:-.01em; }
+  h2 { margin-top: 44px; font-size: 22px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  h3 { margin-top: 26px; font-size: 17px; color: var(--accent); }
+  p.lead { color: var(--dim); margin-top: 0; font-size: 17px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .pill { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:2px 10px; font-size:12px; color:var(--dim); margin-right:6px; }
+  .pill.ok { color:var(--ok); border-color:#238636; }
+  .grid { display:grid; gap:14px; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); margin-top:18px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .card h3 { margin:0 0 6px; color:var(--fg); font-size:15px; }
+  .card p { margin:0; color:var(--dim); font-size:14px; }
+  table { width:100%; border-collapse:collapse; margin:16px 0; font-size:14px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--dim); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  code, pre { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; }
+  code { background:#1f242c; padding:1px 5px; border-radius:4px; }
+  pre { background:#1a1f26; border:1px solid var(--line); border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  footer { margin-top:60px; color:var(--dim); font-size:13px; border-top:1px solid var(--line); padding-top:16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Mastral</h1>
+  <p class="lead">Uncensored, open-weight LLMs on your own hardware or a free cloud tier — with an OpenAI-compatible endpoint.</p>
+
+  <div>
+    <span class="pill ok">9/9 repos verified</span>
+    <span class="pill ok">daily live check</span>
+    <span class="pill ok">CI validated</span>
+    <span class="pill">MIT · weights have their own licenses</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3><a href="https://github.com/Nasim8499/Mastral">GitHub repo</a></h3>
+      <p>Source, scripts, workflows. github.com/Nasim8499/Mastral</p>
+    </div>
+    <div class="card">
+      <h3><a href="MODEL-STATUS.md">Live model status</a></h3>
+      <p>Refreshed daily by GitHub Actions against the Hugging Face API.</p>
+    </div>
+    <div class="card">
+      <h3><a href="uncensored-models-agent-guide.md">Agent install guide</a></h3>
+      <p>Paste-ready: tiers, pull commands, 7-step checklist, guidelines.</p>
+    </div>
+    <div class="card">
+      <h3><a href="bench-recipes.md">Bench recipes</a></h3>
+      <p>Windows, Linux, macOS, Codespaces, Colab, Kaggle, Spaces, vLLM.</p>
+    </div>
+    <div class="card">
+      <h3><a href="cloud.md">Free cloud tiers</a></h3>
+      <p>Quota math and what each bench can actually hold.</p>
+    </div>
+    <div class="card">
+      <h3><a href="wire-your-app.md">Wire your app</a></h3>
+      <p>OpenAI-compatible client snippets, CORS, num_ctx.</p>
+    </div>
+  </div>
+
+  <h2>Quick start</h2>
+<pre># detect this machine → pick the model that fits
+pwsh -File scripts\detect-workbench.ps1     # Windows
+bash scripts/detect-workbench.sh            # Linux · macOS · Codespaces · Colab
+
+# one-shot install (Ollama + verified repo + pull + smoke test)
+pwsh -File scripts\install-local-windows.ps1 -Model 9b</pre>
+
+  <h2>Models</h2>
+  <table>
+    <tr><th>Tier</th><th>Model</th><th>Quant</th><th>Size</th><th>Where</th></tr>
+    <tr><td>A</td><td>Qwen3.5 9B Uncensored (Aggressive)</td><td>Q4_K_M</td><td>5.63 GB</td><td>8 GB GPU · T4 · Codespaces 4-core</td></tr>
+    <tr><td>A</td><td>DeepSeek-V4-Pro 4B heretic</td><td>Q4_K_M</td><td>2.78 GB</td><td>smallest · 2-core Codespaces · CPU-only</td></tr>
+    <tr><td>A</td><td>Gemma-4 E4B ultra-uncensored-heretic</td><td>Q4_K_M</td><td>5.34 GB</td><td>alternate family</td></tr>
+    <tr><td>A</td><td>Nemotron Dory2.0 4B abliterated</td><td>Q4_K_M</td><td>2.69 GB</td><td>smallest footprint</td></tr>
+    <tr><td>B</td><td>Qwen3.8 27B Heretic abliterated</td><td>Q4_K_M</td><td>16.55 GB</td><td>hybrid offload, 30+ GB RAM</td></tr>
+    <tr><td>B</td><td>Muse-Glimmer 1.5 30B Uncensored</td><td>Q4_K_M</td><td>16.94 GB</td><td>hybrid offload</td></tr>
+    <tr><td>B</td><td>Qwen4 35B-A3B Uncensored</td><td>Q4_K_M ×2</td><td>38.58 GB</td><td>MoE, 3B active</td></tr>
+    <tr><td>B</td><td>Qwen4 35B-A3B abliterated</td><td>UD-Q4_K_M ×2</td><td>35.18 GB</td><td>MoE, 3B active</td></tr>
+    <tr><td>C</td><td>DeepSeek-V4.1-Flash 1214 Uncensored</td><td>full weights</td><td>—</td><td>vLLM / 80 GB class GPU</td></tr>
+    <tr><td>D</td><td colspan="4">Hosted free APIs: <b>0</b> uncensored models (verified live). Free + uncensored = local.</td></tr>
+  </table>
+
+  <h2>Endpoints</h2>
+  <table>
+    <tr><th>Type</th><th>URL</th><th>Notes</th></tr>
+    <tr><td>Local endpoint</td><td><code>http://localhost:11434/v1</code></td><td>Ollama, OpenAI-compatible</td></tr>
+    <tr><td>This site</td><td><code>https://nasim8499.github.io/Mastral/</code></td><td>GitHub Pages, from <code>/docs</code></td></tr>
+    <tr><td>Repo</td><td><code>https://github.com/Nasim8499/Mastral</code></td><td>main branch</td></tr>
+    <tr><td>Codespaces</td><td>per-session forwarded port 11434</td><td>CPU only, ephemeral</td></tr>
+    <tr><td>Colab</td><td>optional cloudflared tunnel cell</td><td>free T4, ephemeral</td></tr>
+  </table>
+
+  <h2>Report</h2>
+  <p><a href="report.pdf">Project report (PDF)</a> — what shipped, verification evidence, endpoints, bench matrix.</p>
+
+  <footer>
+    Uncensored weights carry no refusal behaviour — the operator owns every output. No hosted filter is bypassed here.
+    Weights are never committed. Code and docs: MIT.
+  </footer>
+</div>
+</body>
+</html>

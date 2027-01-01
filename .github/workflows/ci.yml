@@ -80,7 +80,7 @@ jobs:
         run: |
           if command -v pwsh >/dev/null 2>&1; then
             for f in scripts/*.ps1; do
-              pwsh -NoProfile -Command '$t=$null; $e=$null; [System.Management.Automation.Language.Parser]::ParseFile($args[0],[ref]$t,[ref]$e) | Out-Null; if ($e.Count) { $e | ForEach-Object { Write-Output $_.ToString() }; exit 1 }; Write-Output ("ok  " + $args[0])' "$f"
+              PWSH_SCRIPT="$f" pwsh -NoProfile -Command '$t=$null;$e=$null;[System.Management.Automation.Language.Parser]::ParseFile($env:PWSH_SCRIPT,[ref]$t,[ref]$e)|Out-Null; if($e.Count){$e|ForEach-Object{Write-Output $_.ToString()};exit 1}; Write-Output ("ok  " + $env:PWSH_SCRIPT)'
             done
           else
             echo "pwsh not available on this runner — skipped"
