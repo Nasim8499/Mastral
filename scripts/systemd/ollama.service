@@ -1,0 +1,23 @@
+[Unit]
+Description=Ollama — Mastral local uncensored model server
+Documentation=https://github.com/Nasim8499/Mastral
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# User-level install (~/.config/systemd/user/): leave User= unset and do NOT use `systemctl --user` with sudo.
+# System-level install (/etc/systemd/system/): set User=your-user below.
+# User=your-user
+Environment=OLLAMA_HOST=127.0.0.1:11434
+# Browsers only get in from these origins. Add your app's origin; use * only for throwaway dev.
+Environment=OLLAMA_ORIGINS=http://localhost:3000,http://localhost:5173
+Environment=OLLAMA_KEEP_ALIVE=30m
+ExecStart=/usr/local/bin/ollama serve
+Restart=always
+RestartSec=3
+# The model store can be large; keep it in the user's home.
+Environment=OLLAMA_MODELS=%h/.ollama/models
+
+[Install]
+WantedBy=default.target

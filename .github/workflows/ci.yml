@@ -1,0 +1,87 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/MODEL-STATUS.md"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: JSON validity (catalog, devcontainer, notebook)
+        run: |
+          set -e
+          python3 - <<'PY'
+          import json, pathlib, sys
+          files = [
+              "scripts/models.json",
+              ".devcontainer/devcontainer.json",
+              "colab/uncensored-free-gpu.ipynb",
+          ]
+          bad = 0
+          for f in files:
+              try:
+                  json.loads(pathlib.Path(f).read_text(encoding="utf-8"))
+                  print(f"ok   {f}")
+              except Exception as e:
+                  bad += 1
+                  print(f"FAIL {f}: {e}")
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: Catalog shape check
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          cat = json.load(open("scripts/models.json", encoding="utf-8"))
+          models = cat["models"]
+          assert len(models) >= 4, "catalog shrank unexpectedly"
+          tiers = {m["tier"] for m in models}
+          assert "A" in tiers and "B" in tiers, f"missing tiers: {tiers}"
+          for m in models:
+              assert m["id"].count("/") == 1, f"bad repo id: {m['id']}"
+              if m["tier"] == "A":
+                  assert m.get("ollama"), f"tier A model without ollama tag: {m['id']}"
+                  assert isinstance(m.get("size_gb"), (int, float)), f"tier A model without size: {m['id']}"
+          print(f"catalog ok: {len(models)} models, tiers {sorted(tiers)}")
+          PY
+
+      - name: Python byte-compile
+        run: python3 -m py_compile scripts/check_models.py
+
+      - name: Bash syntax
+        run: for f in scripts/*.sh .devcontainer/*.sh; do bash -n "$f" && echo "ok $f"; done
+
+      - name: YAML validity
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 - <<'PY'
+          import yaml, pathlib
+          for f in pathlib.Path(".github/workflows").glob("*.yml"):
+              yaml.safe_load(f.read_text(encoding="utf-8"))
+              print("ok  ", f)
+          PY
+
+      - name: PowerShell parse (if pwsh present)
+        run: |
+          if command -v pwsh >/dev/null 2>&1; then
+            for f in scripts/*.ps1; do
+              pwsh -NoProfile -Command '$t=$null; $e=$null; [System.Management.Automation.Language.Parser]::ParseFile($args[0],[ref]$t,[ref]$e) | Out-Null; if ($e.Count) { $e | ForEach-Object { Write-Output $_.ToString() }; exit 1 }; Write-Output ("ok  " + $args[0])' "$f"
+            done
+          else
+            echo "pwsh not available on this runner — skipped"
+          fi

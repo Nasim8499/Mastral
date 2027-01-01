@@ -76,13 +76,17 @@ The operator can run the same command manually. Section 4 is ordered so you can 
 |---|---|
 | Catalog (source of truth) | `scripts/models.json` |
 | Live status table | `docs/MODEL-STATUS.md` |
+| Detect this machine | `scripts/detect-workbench.ps1` · `scripts/detect-workbench.sh` |
 | Verify catalog | `scripts/refresh-models.ps1` (Windows) · `scripts/check_models.py` (any OS) |
 | One-shot local install | `scripts/install-local-windows.ps1` · `scripts/install-local-linux.sh` |
+| Serve / autostart / stop | `scripts/mastral-serve.ps1` · `scripts/systemd/ollama.service` |
+| Per-bench recipes + throughput | `docs/bench-recipes.md` |
 | Cloud free tiers | `docs/cloud.md` |
 | Wire into your app | `docs/wire-your-app.md` |
 | Codespaces devcontainer | `.devcontainer/` |
 | Colab free-GPU notebook | `colab/uncensored-free-gpu.ipynb` |
 | Daily live check | `.github/workflows/refresh-models.yml` |
+| CI validation | `.github/workflows/ci.yml` |
 
 ---
 
